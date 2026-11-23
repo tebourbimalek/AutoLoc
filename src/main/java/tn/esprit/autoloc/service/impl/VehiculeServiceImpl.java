@@ -16,6 +16,7 @@ import tn.esprit.autoloc.repository.IMaintenanceRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 import tn.esprit.autoloc.service.IVehiculeService;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -91,10 +92,17 @@ public class VehiculeServiceImpl implements IVehiculeService {
         Vehicule vehicule = vehiculeRepository.findByImmatriculation(immatriculation)
                 .orElseThrow(() -> new RuntimeException("Vehicule introuvable avec l'immatriculation " + immatriculation));
         List<Maintenance> maintenances = maintenanceRepository.findByDescription(description);
+        Maintenance maintenance;
         if (maintenances.isEmpty()) {
-            throw new RuntimeException("Maintenance introuvable avec la description " + description);
+            // Aucune maintenance existante pour cette description : on la cree
+            // a la volee avec les dates du jour, puis on l'affecte au vehicule.
+            maintenance = new Maintenance();
+            maintenance.setDescription(description);
+            maintenance.setDateDebut(LocalDate.now());
+            maintenance.setDateFin(LocalDate.now());
+        } else {
+            maintenance = maintenances.get(0);
         }
-        Maintenance maintenance = maintenances.get(0);
         maintenance.setVehicule(vehicule);
         if (vehicule.getMaintenances() == null) {
             vehicule.setMaintenances(new ArrayList<>());
