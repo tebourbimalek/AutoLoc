@@ -11,4 +11,6 @@ public interface IMaintenanceRepository extends JpaRepository<Maintenance, Long>
     List<Maintenance> findByVehiculeIdVehicule(Long idVehicule);
 
     List<Maintenance> findByDateFinIsNull();
+
+    List<Maintenance> findByDescription(String description);
 }

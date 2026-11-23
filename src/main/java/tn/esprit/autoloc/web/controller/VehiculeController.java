@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import tn.esprit.autoloc.dto.VehiculeRequestDTO;
@@ -98,5 +99,19 @@ public class VehiculeController {
             @PathVariable @Positive(message = "L'identifiant doit être un nombre positif") Long id) {
         vehiculeService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public ResponseEntity<VehiculeResponseDTO> affecterVehiculeAEquipement(
+            @PathVariable @Positive(message = "L'identifiant doit être un nombre positif") Long idVehicule,
+            @PathVariable @Positive(message = "L'identifiant doit être un nombre positif") Long idEquipement) {
+        return ResponseEntity.ok(vehiculeService.affecterVehiculeAEquipement(idVehicule, idEquipement));
+    }
+
+    @PutMapping("/affecter-maintenance")
+    public ResponseEntity<VehiculeResponseDTO> affecterMaintenanceAvehicule(
+            @RequestParam String description,
+            @RequestParam String immatriculation) {
+        return ResponseEntity.ok(vehiculeService.affecterMaintenanceAvehicule(description, immatriculation));
     }
 }

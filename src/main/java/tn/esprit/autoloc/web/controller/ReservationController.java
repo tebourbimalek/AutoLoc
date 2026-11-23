@@ -13,10 +13,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import tn.esprit.autoloc.dto.ReservationRequestDTO;
 import tn.esprit.autoloc.dto.ReservationResponseDTO;
+import tn.esprit.autoloc.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autoloc.service.IReservationService;
 
 import java.util.List;
@@ -57,5 +59,19 @@ public class ReservationController {
             @PathVariable @Positive(message = "L'identifiant doit être un nombre positif") Long id) {
         reservationService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}/affecter-client")
+    public ResponseEntity<ReservationResponseDTO> affecterReservationAClient(
+            @PathVariable @Positive(message = "L'identifiant doit être un nombre positif") Long id,
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return ResponseEntity.ok(reservationService.affecterReservationAClient(id, nom, prenom));
+    }
+
+    @PostMapping("/creer-avec-contrat")
+    public ResponseEntity<ReservationResponseDTO> creerReservationEtContratAssocie(
+            @Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(reservationService.creerReservationEtContratAssocie(requestDTO));
     }
 }
